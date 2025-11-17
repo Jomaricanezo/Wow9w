@@ -1,0 +1,36 @@
+<?php
+// -------------------------------
+// Linear Search Program in PHP
+// -------------------------------
+
+// Create an array with at least 10 elements
+$items = array(10, 25, 7, 30, 15, 80, 45, 60, 90, 5);
+
+// Function for Linear Search
+// This function loops through the array manually to find the target value
+function linearSearch($array, $target) {
+    // Loop through each element in the array
+    for ($i = 0; $i < count($array); $i++) {
+        // Check if current element matches the target value
+        if ($array[$i] == $target) {
+            return $i; // Return index if found
+        }
+    }
+
+    return -1; // Return -1 if not found
+}
+
+// Ask the user for input
+echo "Enter value to search: ";
+$target = trim(fgets(STDIN));
+
+// Call the function to search the item
+$result = linearSearch($items, $target);
+
+// Output results
+if ($result != -1) {
+    echo "$target found at index $result.\n";
+} else {
+    echo "$target not found in the array.\n";
+}
+?>
